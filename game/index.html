@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebun Raya Pagi — Spot the Difference · 5 scenes, 50 differences</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="leaf" aria-hidden="true"></span>
+    <div>
+      <h1>Kebun Raya Pagi</h1>
+      <p>Spot the difference · 5 garden scenes · 50 differences</p>
+    </div>
+  </div>
+  <nav id="level-chips" aria-label="Scenes"></nav>
+</header>
+
+<section class="hud" aria-label="Game status">
+  <div class="hud-cell remaining-cell">
+    <span class="hud-label">Differences left</span>
+    <strong id="remaining">10</strong>
+    <span id="found-count" class="hud-sub">0 of 10 found</span>
+  </div>
+  <div class="hud-cell timer-cell">
+    <span class="hud-label">Time</span>
+    <strong id="clock">3:00</strong>
+    <div class="timer-track"><div id="timer-bar"></div></div>
+  </div>
+  <div class="hud-cell">
+    <span class="hud-label">Score</span>
+    <strong id="score">0</strong>
+    <span id="streak" class="hud-sub">streak ×0</span>
+  </div>
+  <div class="hud-cell">
+    <span class="hud-label">Hints</span>
+    <strong id="hints">3</strong>
+    <span class="hud-sub">press H</span>
+  </div>
+  <div class="hud-actions">
+    <button id="btn-hint" type="button">Hint</button>
+    <button id="btn-pause" type="button">Pause</button>
+    <button id="btn-restart" type="button">Restart</button>
+  </div>
+</section>
+
+<main class="stage">
+  <figure class="panel-wrap">
+    <figcaption><span id="scene-title-left">Fountain Gate</span><span class="panel-tag">original</span></figcaption>
+    <div class="panel" id="panel-left" tabindex="0" aria-label="Left picture. Click a difference, or move the lens with arrow keys and press Enter."></div>
+  </figure>
+  <figure class="panel-wrap">
+    <figcaption><span id="scene-title-right">Fountain Gate</span><span class="panel-tag alt">changed</span></figcaption>
+    <div class="panel" id="panel-right" tabindex="0" aria-label="Right picture. Click a difference, or move the lens with arrow keys and press Enter."></div>
+  </figure>
+  <div id="banner" class="banner" hidden>
+    <h2 id="banner-title">Scene complete!</h2>
+    <p id="banner-text"></p>
+    <button id="banner-button" type="button">Next scene</button>
+  </div>
+</main>
+
+<section class="bottombar">
+  <div class="progress-wrap">
+    <span id="progress-label">Garden progress 0 / 50</span>
+    <div class="progress-track"><div id="progress-bar"></div></div>
+  </div>
+  <p id="found-log" class="found-log">Found so far: nothing yet — compare the two pictures and click what changed.</p>
+  <p class="howto">How to play: click a changed spot in either picture · hover magnifies · arrow keys move the lens, Enter guesses · H hint · P pause · R restart · wrong click −5s</p>
+</section>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
